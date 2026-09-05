@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #2d2d5a 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 10, 26, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.7);
+}
+
+/* Card Styles */
+.card-rarity-common { border-color: #888888; }
+.card-rarity-uncommon { border-color: #44ff44; }
+.card-rarity-rare { border-color: #44aaff; }
+.card-rarity-epic { border-color: #aa44ff; }
+.card-rarity-legendary { border-color: #ffd700; }
+
+/* Element Colors */
+.element-fire { background-color: #ff4444; }
+.element-ice { background-color: #44aaff; }
+.element-lightning { background-color: #ffaa00; }
+.element-earth { background-color: #88cc44; }
+.element-wind { background-color: #88ffcc; }
+.element-water { background-color: #4488ff; }
+.element-holy { background-color: #ffffff; }
+.element-dark { background-color: #443366; }
+
+/* Glass morphism effect */
+.glass-panel {
+  background: rgba(26, 26, 62, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+.glass-button {
+  background: rgba(99, 102, 241, 0.3);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(99, 102, 241, 0.5);
+  transition: all 0.3s ease;
+}
+
+.glass-button:hover {
+  background: rgba(99, 102, 241, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+}
+
+/* Crystal Animation */
+.crystal-pulse {
+  animation: crystalPulse 2s ease-in-out infinite;
+}
+
+@keyframes crystalPulse {
+  0%, 100% { 
+    filter: drop-shadow(0 0 5px #00ffff);
+    transform: scale(1);
+  }
+  50% { 
+    filter: drop-shadow(0 0 15px #00ffff);
+    transform: scale(1.05);
+  }
+}
+
+/* Board Zones */
+.board-zone {
+  transition: all 0.3s ease;
+}
+
+.board-zone:hover {
+  background: rgba(99, 102, 241, 0.1);
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+/* Card Hover Effects */
+.card-hover {
+  transition: all 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-10px) scale(1.05);
+  z-index: 50;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Dragging State */
+.card-dragging {
+  opacity: 0.5;
+  transform: rotate(5deg);
+}
+
+/* Attack Animation */
+@keyframes attackLine {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.attack-line {
+  animation: attackLine 0.5s ease-out forwards;
+}
+
+/* Damage Number Animation */
+.damage-number {
+  animation: damageFloat 1s ease-out forwards;
+}
+
+@keyframes damageFloat {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50px) scale(1.5);
+  }
+}
+
+/* Pack Opening Glow */
+.pack-glow {
+  animation: packGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes packGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+  }
+}
+
+/* Menu Button Styles */
+.menu-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-button::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transform: rotate(45deg);
+  transition: all 0.5s;
+}
+
+.menu-button:hover::before {
+  left: 100%;
+}
