@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useGameStateStore, usePlayerStore } from '../store/gameStore';
 import { useTutorialStore } from '../store/tutorialStore';
 import { CARDS, getCardById } from '../data/cards';
+import { AI_DIFFICULTY } from '../ai/opponentAI';
 import Card from './Card';
 import TutorialOverlay from './TutorialOverlay';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -11,7 +12,7 @@ const GameBoard = () => {
   const navigate = useNavigate();
   const { 
     playerHand, playerBoard, playerCrystal, playerMaxCrystal, playerHealth,
-    opponentBoard, opponentHealth, currentPlayer, turnNumber, phase, inMatch,
+    opponentBoard, opponentHealth, opponentHand, opponentDeck, currentPlayer, turnNumber, phase, inMatch,
     startMatch, endTurn, playCard, selectedCard, endMatch, opponent,
     setSelectedCard
   } = useGameStateStore();
@@ -171,9 +172,15 @@ const GameBoard = () => {
       <div className="flex-1 flex flex-col p-4 gap-4">
         {/* Opponent Area */}
         <div className="flex-1 glass-panel p-4 relative">
-          <div className="absolute top-2 right-4 flex items-center gap-2">
-            <span className="text-red-400">❤️</span>
-            <span className="text-2xl font-bold">{opponentHealth}</span>
+          <div className="absolute top-2 right-4 flex items-center gap-4">
+            <span className="text-red-400 text-xl">❤️ {opponentHealth}</span>
+            <span className="text-sm text-gray-400">📚 {opponentDeck.filter(c => c === 'hidden').length}</span>
+            <span className="text-sm text-gray-400">🃏 {opponentHand.filter(c => c === 'hidden').length}</span>
+            {opponent && (
+              <span className="text-xs px-2 py-1 bg-purple-600/30 rounded">
+                AI: {AI_DIFFICULTY[opponent.difficulty]?.name || opponent.difficulty}
+              </span>
+            )}
           </div>
           <h3 className="text-lg text-gray-400 mb-4">Opponent</h3>
           

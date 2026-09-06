@@ -1,4 +1,4 @@
-import { CARD_TYPES } from '../data/cards';
+import { CARDS, CARD_TYPES } from '../data/cards';
 
 // AI Difficulty configurations
 export const AI_DIFFICULTY = {
@@ -23,6 +23,47 @@ export const AI_DIFFICULTY = {
     aggression: 0.7,
     blockChance: 0.6,
   },
+};
+
+// Create AI deck based on difficulty
+export const createAIDeck = (difficulty) => {
+  const deck = [];
+  const pool = [];
+
+  // Build card pool based on difficulty
+  if (difficulty === 'EASY') {
+    // Easy: Mostly common cards
+    CARDS.forEach(card => {
+      if (card.rarity === 'common') pool.push(card);
+      if (Math.random() < 0.1 && card.rarity === 'rare') pool.push(card);
+    });
+  } else if (difficulty === 'MEDIUM') {
+    // Medium: Mix of common and rare
+    CARDS.forEach(card => {
+      if (card.rarity === 'common' || card.rarity === 'rare') pool.push(card);
+      if (Math.random() < 0.2 && card.rarity === 'legendary') pool.push(card);
+    });
+  } else {
+    // Hard: All cards, weighted towards legendaries
+    CARDS.forEach(card => {
+      pool.push(card);
+      if (card.rarity === 'legendary') pool.push(card); // Extra legendaries
+    });
+  }
+
+  // Create 20-card deck
+  for (let i = 0; i < 20; i++) {
+    const randomCard = pool[Math.floor(Math.random() * pool.length)];
+    deck.push({
+      ...randomCard,
+      id: `${randomCard.id}-ai-${i}-${Date.now()}`,
+      currentHp: randomCard.hp,
+      isReady: false,
+      summoningSickness: true
+    });
+  }
+
+  return deck;
 };
 
 // Evaluate card strength based on stats

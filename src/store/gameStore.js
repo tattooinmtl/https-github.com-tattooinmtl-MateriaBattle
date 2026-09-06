@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { CARDS, STARTER_DECKS, WIN_REWARDS, getRandomPack, CARD_TYPES } from '../data/cards';
-import { executeAITurn, AI_DIFFICULTY } from '../ai/opponentAI';
+import { executeAITurn, AI_DIFFICULTY, createAIDeck } from '../ai/opponentAI';
 
 // Initial player state
 const createInitialState = () => ({
@@ -224,9 +224,11 @@ export const useGameStateStore = create((set, get) => ({
     const initialHand = shuffledDeck.slice(0, 5);
     const remainingDeck = shuffledDeck.slice(5);
     
-    // Generate AI deck based on difficulty
-    const aiDeckSize = 20 + (difficulty === 'HARD' ? 10 : difficulty === 'MEDIUM' ? 5 : 0);
-    const aiDeck = Array(aiDeckSize).fill('hidden');
+    // Generate AI deck with actual cards based on difficulty
+    const aiFullDeck = createAIDeck(difficulty);
+    const aiShuffledDeck = aiFullDeck.sort(() => Math.random() - 0.5);
+    const aiInitialHand = aiShuffledDeck.slice(0, 5);
+    const aiRemainingDeck = aiShuffledDeck.slice(5);
     
     set({
       inMatch: true,
@@ -245,8 +247,8 @@ export const useGameStateStore = create((set, get) => ({
       playerMaxCrystal: 1,
       playerHealth: 20,
       
-      opponentHand: Array(5).fill('hidden'),
-      opponentDeck: aiDeck,
+      opponentHand: aiInitialHand.map(() => 'hidden'), // Hide AI cards
+      opponentDeck: aiRemainingDeck.map(() => 'hidden'), // Hide AI deck
       opponentGraveyard: [],
       opponentBoard: Array(5).fill(null),
       opponentCrystal: 0,
