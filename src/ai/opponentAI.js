@@ -25,7 +25,7 @@ export const AI_DIFFICULTY = {
   },
 };
 
-// Create AI deck based on difficulty
+// Create AI deck based on difficulty - returns actual card objects with proper structure
 export const createAIDeck = (difficulty) => {
   const deck = [];
   const pool = [];
@@ -51,16 +51,21 @@ export const createAIDeck = (difficulty) => {
     });
   }
 
-  // Create 20-card deck
+  // Create 20-card deck with proper structure for the game engine
   for (let i = 0; i < 20; i++) {
     const randomCard = pool[Math.floor(Math.random() * pool.length)];
-    deck.push({
-      ...randomCard,
-      id: `${randomCard.id}-ai-${i}-${Date.now()}`,
-      currentHp: randomCard.hp,
-      isReady: false,
-      summoningSickness: true
-    });
+    if (randomCard) {
+      deck.push({
+        ...randomCard,
+        id: `${randomCard.id}-ai-${i}-${Date.now()}`,
+        instanceId: `ai-${randomCard.id}-${i}-${Date.now()}`,
+        health: randomCard.health,
+        currentHp: randomCard.health,
+        canAttack: false,
+        justPlayed: true,
+        type: randomCard.type || CARD_TYPES.UNIT
+      });
+    }
   }
 
   return deck;

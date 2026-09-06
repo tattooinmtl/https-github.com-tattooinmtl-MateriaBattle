@@ -1,1 +1,31 @@
-Nothing should be ignored based on the provided file changes, as they only include source files (.md, .js, .jsx) and no build artifacts, dependencies, or temporary files.
+```
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+
+# Environment
+.env
+.env.local
+*.env.*
+
+# Editors
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Temporary files
+*.tmp
+*.swp
+
+# OS generated
+.DS_Store
+Thumbs.db
+```

@@ -174,8 +174,8 @@ const GameBoard = () => {
         <div className="flex-1 glass-panel p-4 relative">
           <div className="absolute top-2 right-4 flex items-center gap-4">
             <span className="text-red-400 text-xl">❤️ {opponentHealth}</span>
-            <span className="text-sm text-gray-400">📚 {opponentDeck.filter(c => c === 'hidden').length}</span>
-            <span className="text-sm text-gray-400">🃏 {opponentHand.filter(c => c === 'hidden').length}</span>
+            <span className="text-sm text-gray-400">📚 {Array.isArray(opponentDeck) ? opponentDeck.filter(c => c && typeof c === 'object').length : 0}</span>
+            <span className="text-sm text-gray-400">🃏 {Array.isArray(opponentHand) ? opponentHand.filter(c => c && typeof c === 'object').length : 0}</span>
             {opponent && (
               <span className="text-xs px-2 py-1 bg-purple-600/30 rounded">
                 AI: {AI_DIFFICULTY[opponent.difficulty]?.name || opponent.difficulty}
@@ -188,9 +188,9 @@ const GameBoard = () => {
           <div className="flex justify-center gap-4 mb-4">
             {opponentBoard.map((card, index) => (
               <Card 
-                key={`opp-${index}`} 
-                cardId={card === 'hidden' ? null : card} 
-                hidden={card === 'hidden'}
+                key={`opp-${index}-${card ? card.instanceId || card.id : 'empty'}`} 
+                cardId={!card || typeof card !== 'object' ? null : card} 
+                hidden={!card || typeof card !== 'object'}
                 size="medium"
                 inPlay
               />
